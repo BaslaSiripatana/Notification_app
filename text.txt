@@ -1,0 +1,107 @@
+emial & password
+newsalertbot07@gmail.com
+harnYj-4d
+
+ชื่อบัญชี Line official
+News Alert Bot
+
+Line official account manager 
+https://manager.line.biz
+
+Channel access token:
+ROZ6vFO53SZ7sJd6ZhxUA6FGAdStQoy4B6/SBkwWMBAGnIFEQ4/fF5KjzHDcaR5jpDi/pF7VWFnIcqfOD120IZft1QIA/I5XP25SHccbhOvSiReit5Nnd6DIR6if38p3IWKfXXUdiuSE2c1UAdDI5QdB04t89/1O/w1cDnyilFU=
+
+USER_ID: U632faf3e075402959ad2c3e474137591
+
+🫶  Using ngrok for OSS? Request a community license: https://ngrok.com/r/oss                                              
+                                                                                                                          
+Session Status                online                                                                                      
+Account                       newsalertbot07@gmail.com (Plan: Free)                                                       
+Version                       3.23.3                                                                                      
+Region                        Asia Pacific (ap)                                                                           
+Latency                       47ms                                                                                        
+Web Interface                 http://127.0.0.1:4040                                                                       
+Forwarding                    https://be9f-2403-6200-8883-45da-a1bb-d5de-943b-9ca5.ngrok-free.app -> http://localhost:8080
+                                                                                                                          
+Connections                   ttl     opn     rt1     rt5     p50     p90        
+
+enter the code below into the authenticator app
+FQ7XR5AU32L343TISRF32GWSOA7M64DZ
+
+----activate env-----
+source news-alert-env/bin/activate
+
+-----Update database----
+
+python manage.py makemigrations
+python manage.py migrate
+
+python manage.py runserver 8000
+
+----Backend Run----
+python manage.py runserver 109.123.235.200:8000
+
+
+---Frontend Run-----
+HOST=109.123.235.200 PORT=3000 npm start
+
+
+{
+  "detail": "สวัสดีจาก Django ส่ง LINE ได้แล้ว!"
+}
+
+http://109.123.235.200:8000/admin/
+
+http://109.123.235.200:8000/api/line_signup/
+
+
+superuser
+username: admin123
+password: @admin1234
+
+
+run frontend
+npm start
+
+
+หน่วยงาน ช่างโยธา ไฟฟ้า
+
+
+
+-------deploy--------
+
+##-- Backend --##
+sudo nano /etc/systemd/system/news-backend.service
+
+# run on terminal
+
+sudo systemctl daemon-reexec
+sudo systemctl daemon-reload
+
+sudo systemctl start news-backend
+sudo systemctl restart news-backend
+
+# check status
+sudo systemctl status news-backend
+
+# stop / shut down
+sudo systemctl stop news-backend
+
+
+##-- Frontend --##
+sudo nano /etc/systemd/system/news-frontend.service
+
+# run on terminal
+
+sudo systemctl daemon-reexec
+sudo systemctl daemon-reload
+
+sudo systemctl start news-frontend
+sudo systemctl restart news-frontend
+
+# check status
+sudo systemctl status news-frontend
+
+# stop / shut down
+sudo systemctl stop news-frontend
+

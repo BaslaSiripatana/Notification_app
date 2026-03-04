@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>กรอกข้อมูลผู้ใช้</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-50 min-h-screen flex items-center justify-center">
+  <div class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-md">
+    <h2 class="text-2xl font-bold mb-6 text-center text-blue-700">ลงทะเบียนผู้ใช้</h2>
+    
+    <form method="post" class="space-y-4">
+      {% csrf_token %}
+
+      <div>
+        <label for="rank" class="block text-gray-700">ยศ</label>
+        <input type="text" name="rank" id="rank" required
+               class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-300 focus:outline-none">
+      </div>
+
+      <div>
+        <label for="full_name" class="block text-gray-700">ชื่อ-นามสกุล</label>
+        <input type="text" name="full_name" id="full_name" required
+               class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-300 focus:outline-none">
+      </div>
+
+      <!-- ตำแหน่ง -->
+      <div>
+        <label for="position" class="block text-gray-700">ตำแหน่ง</label>
+        <select name="position" id="position" required
+                class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-300 focus:outline-none"
+                onchange="toggleStudentIdField()">
+          <option value="">-- กรุณาเลือกตำแหน่ง --</option>
+          <option value="นักเรียน">นักเรียน</option>
+          <option value="ข้าราชการ">ข้าราชการ</option>
+          <option value="ลูกจ้าง">ลูกจ้าง</option>
+          <option value="พนักงานราชการ">พนักงานราชการ</option>
+        </select>
+      </div>
+
+      <!-- รหัสนักศึกษา -->
+      <div id="student-id-field" style="display: none;">
+        <label for="student_id" class="block text-gray-700">รหัสนักศึกษา</label>
+        <input type="text" name="student_id" id="student_id"
+              class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-300 focus:outline-none">
+      </div>
+
+      <script>
+        function toggleStudentIdField() {
+          const position = document.getElementById('position').value;
+          const studentField = document.getElementById('student-id-field');
+          const studentInput = document.getElementById('student_id');
+
+          if (position === 'นักเรียน') {
+            studentField.style.display = 'block';
+            studentInput.required = true;
+          } else {
+            studentField.style.display = 'none';
+            studentInput.required = false;
+            studentInput.value = '';  // เคลียร์ค่าเดิม
+          }
+        }
+      </script>
+
+
+      <button type="submit"
+              class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-md font-semibold transition">
+        บันทึกข้อมูล
+      </button>
+    </form>
+  </div>
+</body>
+</html>
+
